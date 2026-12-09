@@ -95,6 +95,8 @@ Icons are inline SVGs — no icon library.
 - **Packages:** Prepaid packages (laser 6-session, laser 10 + 4, laser touch-ups, IPL Series of 3) link to `https://clients.mangomint.com/894344/packages/<id>`, which the same `app.js` opens in the overlay. Numeric company ID required here too
 - **Financing:** Cherry — payment plan applications
 - **Social:** Instagram and Facebook (`@maxaraaesthetics`)
+- **Instagram feed:** the homepage "Follow Along" section (`#instagram`) loads `/api/instagram`, a Vercel function (`api/instagram.mjs`, the site's only server code) that fetches the Behold JSON feed (`feeds.behold.so/WSfuM8vA4KaYPXlu5TdL`, free plan: 6 posts, 1,200 feed requests/month) and lets Vercel's CDN cache it for 12 hours to stay under that limit. The section stays hidden if the feed returns nothing
+- **Seasonal popups:** `assets/js/<name>-popup.js` builds its own markup; each page includes it with one `<script>` tag before `</body>`, and its CSS lives at the end of `styles.css`. The 10 Days of Christmas popup (deals list at the top of `christmas-popup.js`; preview a day with `?xmas=2026-12-14`) switches itself off after Dec 22, 2026; remove the file, its script tags and its CSS afterwards
 - **Contact:** 504 S 8th St, Griffin, GA 30224 | (770) 796-7418 | info@maxaraaesthetics.com
 
 ## Key Conventions

@@ -1318,6 +1318,183 @@
         min-height: 50vh;
       }
     }
+
+    /* ============================================================
+       INSTAGRAM — latest post spotlight (filled from /api/instagram)
+    ============================================================ */
+    .instagram {
+      padding: 9rem 8%;
+      background: var(--color-oyster-dark);
+    }
+    .instagram[hidden] { display: none; }
+
+    .ig-spot {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "media head"
+        "media body";
+      column-gap: clamp(3rem, 6vw, 6.5rem);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .ig-spot__head { grid-area: head; }
+    .ig-spot__head .section-headline { margin-bottom: 2.5rem; }
+
+    .ig-spot__media,
+    .ig-thumb {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      background: var(--color-walnut);
+    }
+    .ig-spot__media {
+      grid-area: media;
+      aspect-ratio: 4 / 5;
+      align-self: start;
+    }
+    .ig-thumb { aspect-ratio: 4 / 5; }
+    .ig-spot__media img,
+    .ig-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease-expo);
+    }
+    .ig-spot__media:hover img { transform: scale(1.03); }
+    .ig-thumb:hover img { transform: scale(1.06); }
+
+    /* Reel badge, same frosted treatment as the gallery labels */
+    .ig-reel {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.7rem;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--color-cream-pure);
+      background: rgba(44, 44, 44, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .ig-reel svg { width: 60%; height: 60%; fill: currentColor; }
+    .ig-thumb .ig-reel { top: 0.4rem; right: 0.4rem; width: 20px; height: 20px; }
+
+    .ig-spot__body { grid-area: body; align-self: end; }
+
+    .ig-spot__meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-label);
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-walnut);
+    }
+    .ig-spot__meta span:first-child { color: var(--color-terracotta); }
+    .ig-spot__meta span + span:not(:empty)::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 1px;
+      margin-right: 1rem;
+      vertical-align: middle;
+      background: var(--color-gold);
+    }
+
+    .ig-spot__caption {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(1.3rem, 1.8vw, 1.65rem);
+      line-height: 1.45;
+      color: var(--color-charcoal);
+      margin-bottom: 2rem;
+      white-space: pre-line;
+      font-variant-numeric: lining-nums; /* Cormorant's old-style 1 reads as "I" */
+      display: -webkit-box;
+      -webkit-line-clamp: 7;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .ig-spot__actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+    }
+    .ig-spot__actions .btn > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .ig-glyph { width: 14px; height: 14px; flex-shrink: 0; }
+
+    .ig-spot__follow {
+      font-family: var(--font-label);
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-terracotta);
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--color-gold);
+      transition: color 0.3s ease;
+    }
+    .ig-spot__follow:hover { color: var(--color-walnut); }
+
+    .ig-spot__recent {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(184, 154, 90, 0.45);
+    }
+    .ig-spot__recent[hidden] { display: none; }
+    .ig-spot__recent-label {
+      font-family: var(--font-label);
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-walnut);
+      margin-bottom: 1rem;
+    }
+    .ig-spot__thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .instagram a:focus-visible {
+      outline: 1px solid var(--color-terracotta);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 1100px) {
+      .ig-spot { column-gap: 3rem; }
+      .ig-spot__head .section-headline { margin-bottom: 1.75rem; }
+      .ig-spot__recent { margin-top: 2.25rem; padding-top: 1.5rem; }
+    }
+    @media (max-width: 768px) {
+      .instagram { padding: 5rem 6%; }
+      .ig-spot {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas: "head" "media" "body";
+      }
+      .ig-spot__head .section-headline { margin-bottom: 2rem; }
+      .ig-spot__body { margin-top: 2.5rem; }
+    }
+    @media (max-width: 480px) {
+      .instagram { padding: 4rem 5%; }
+      .ig-spot__thumbs { gap: 4px; }
+      .ig-spot__actions .btn { width: 100%; text-align: center; }
+      .ig-spot__actions .btn > span { justify-content: center; }
+    }
   </style>
 
   <!-- Structured Data: Business + AggregateRating + Reviews -->
@@ -1875,6 +2052,34 @@
   </section>
 
   <!-- ============================================================
+       INSTAGRAM — latest post spotlight. Stays hidden unless
+       /api/instagram returns posts (see api/instagram.mjs).
+  ============================================================ -->
+  <section class="instagram" id="instagram" aria-labelledby="instagramTitle" hidden>
+    <div class="ig-spot">
+      <header class="ig-spot__head">
+        <p class="eyebrow" id="instagramEyebrow">@maxaraaesthetics</p>
+        <h2 class="section-headline reveal-up" id="instagramTitle">Follow Along<br><em>in the Studio</em></h2>
+      </header>
+      <a class="ig-spot__media reveal-up" id="igMedia" href="https://www.instagram.com/maxaraaesthetics/" target="_blank" rel="noopener"></a>
+      <div class="ig-spot__body reveal-up">
+        <p class="ig-spot__meta"><span>Latest post</span><span id="igDate"></span></p>
+        <p class="ig-spot__caption" id="igCaption"></p>
+        <div class="ig-spot__actions">
+          <a class="btn btn--dark" id="igView" href="https://www.instagram.com/maxaraaesthetics/" target="_blank" rel="noopener">
+            <span><svg class="ig-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1.05" fill="currentColor"/></svg>View on Instagram</span>
+          </a>
+          <a class="ig-spot__follow" href="https://www.instagram.com/maxaraaesthetics/" target="_blank" rel="noopener">Follow @maxaraaesthetics</a>
+        </div>
+        <div class="ig-spot__recent" id="igRecent">
+          <p class="ig-spot__recent-label">Recent posts</p>
+          <div class="ig-spot__thumbs" id="igThumbs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
        CTA / BOOKING
   ============================================================ -->
   <section class="cta-section" id="booking">
@@ -2269,5 +2474,61 @@ if(/iPhone|iPad|iPod/.test(navigator.userAgent)){
   });
 }
 </script>
+  <script>
+    // Instagram spotlight: fill from the cached feed, or stay hidden.
+    (function () {
+      var section = document.getElementById('instagram');
+      if (!section || !window.fetch) return;
+
+      var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11l8.5-5.5z"/></svg>';
+      var dateFmt = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', timeZone: 'America/New_York' });
+
+      function lead(text) {
+        var first = (text.match(/^[^\n]*?[.!?](?=\s|$)/) || [text.split('\n')[0]])[0];
+        return first.length > 120 ? first.slice(0, 117) + '...' : first;
+      }
+
+      function fill(link, post, src) {
+        link.href = post.url;
+        var img = document.createElement('img');
+        img.src = src;
+        img.loading = 'lazy';
+        img.alt = post.alt || ('Instagram post: ' + lead(post.caption || 'Maxará Aesthetics'));
+        link.appendChild(img);
+        if (post.isReel) link.insertAdjacentHTML('beforeend', '<span class="ig-reel">' + PLAY + '</span>');
+      }
+
+      fetch('/api/instagram')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var posts = data && data.posts;
+          if (!posts || !posts.length) return;
+          var latest = posts[0];
+
+          fill(document.getElementById('igMedia'), latest, latest.image);
+          document.getElementById('igView').href = latest.url;
+          document.getElementById('igCaption').textContent = latest.caption;
+          var when = new Date(latest.time);
+          if (!isNaN(when)) document.getElementById('igDate').textContent = dateFmt.format(when);
+
+          var rest = posts.slice(1, 5);
+          var thumbs = document.getElementById('igThumbs');
+          rest.forEach(function (p) {
+            var a = document.createElement('a');
+            a.className = 'ig-thumb';
+            a.target = '_blank';
+            a.rel = 'noopener';
+            fill(a, p, p.thumb);
+            thumbs.appendChild(a);
+          });
+          if (!rest.length) document.getElementById('igRecent').hidden = true;
+
+          section.hidden = false;
+        })
+        .catch(function () {});
+    })();
+  </script>
+  <!-- 10 Days of Christmas popup: temporary, Dec 9–22, 2026. Remove after. -->
+  <script src="assets/js/christmas-popup.js" defer></script>
 </body>
 </html>
