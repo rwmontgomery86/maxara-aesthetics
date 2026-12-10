@@ -11,19 +11,27 @@
 (function () {
   'use strict';
 
-  /* ---- The deals. Leave price empty until it's known: the popup then
-     shows the treatment with "call for today's price" wording. ---- */
+  /* ---- The deals. Every field but date and name is optional:
+       title  - heading in the popup, if it differs from the lineup name
+       price  - the big number beside the heading
+       offer  - one line under the heading ("Buy 50 units, get 10 free.")
+       tiers  - [label, price] rows, for deals with several prices
+       terms  - replaces "Purchase Dec. X only. Book for later."
+     A day with none of price/offer/tiers shows "Today's special" wording. ---- */
   var DEALS = [
     { date: '2026-12-09', name: 'Signature HydraFacial', price: '$99' },
-    { date: '2026-12-10', name: 'Deluxe HydraFacial', price: '' },
-    { date: '2026-12-11', name: 'Laser Hair Removal', price: '' },
-    { date: '2026-12-14', name: 'Dysport', price: '' },
-    { date: '2026-12-15', name: 'IPL', price: '' },
-    { date: '2026-12-16', name: 'Chemical Peels', price: '' },
-    { date: '2026-12-17', name: 'Microneedling', price: '' },
-    { date: '2026-12-18', name: 'IMAGE Skincare', price: '' },
-    { date: '2026-12-21', name: 'Gift Cards', price: '' },
-    { date: '2026-12-22', name: 'A Little Surprise', price: '' }
+    { date: '2026-12-10', name: 'Deluxe HydraFacial', price: '$149' },
+    { date: '2026-12-11', name: 'Laser Hair Removal', offer: '3-session packages',
+      tiers: [['Small areas', '$180'], ['Medium areas', '$300'], ['Large areas', '$600']] },
+    { date: '2026-12-14', name: 'Dysport', offer: 'Buy 50 units, get 10 free.' },
+    { date: '2026-12-15', name: 'IPL', price: '25% Off', offer: 'Choose face, neck, chest, arms or hands.' },
+    { date: '2026-12-16', name: 'Chemical Peels', title: 'Chemical Peel', price: '$100',
+      offer: 'Normally $125. Includes a take-home skincare kit.' },
+    { date: '2026-12-17', name: 'Microneedling', price: '$180' },
+    { date: '2026-12-18', name: 'IMAGE Skincare' },
+    { date: '2026-12-21', name: 'Gift Cards', tiers: [['Buy $50', 'Get $10'], ['Buy $100', 'Get $25']],
+      terms: 'Purchase Dec. 21 only.' },
+    { date: '2026-12-22', name: 'A Little Surprise' }
   ];
 
   var DELAY_MS = 3500;
@@ -94,16 +102,20 @@
     if (state.deal) {
       var d = state.deal;
       var dateText = MONTH + '. ' + dayNum(d.date);
+      var hasOffer = d.price || d.offer || d.tiers;
+      var terms = d.terms || (hasOffer ? 'Purchase ' + dateText + ' only. Book for later.'
+                                       : 'Today&rsquo;s special, ' + dateText + ' only. Book for later.');
       main =
         '<p class="xmas-popup__day">Day ' + (state.index + 1) + ' &bull; ' + MONTH.toUpperCase() + ' ' + dayNum(d.date) + '</p>' +
         '<div class="xmas-popup__deal' + (d.price ? '' : ' xmas-popup__deal--no-price') + '">' +
-          '<h2 class="xmas-popup__name" id="xmas-popup-title">' + esc(d.name) + '</h2>' +
+          '<h2 class="xmas-popup__name" id="xmas-popup-title">' + esc(d.title || d.name) + '</h2>' +
           (d.price ? '<p class="xmas-popup__price">' + esc(d.price) + '</p>' : '') +
         '</div>' +
-        '<p class="xmas-popup__terms">' +
-          (d.price ? 'Purchase ' + dateText + ' only. Book for later.'
-                   : 'Today&rsquo;s special, ' + dateText + ' only. Book for later.') +
-        '</p>' +
+        (d.offer ? '<p class="xmas-popup__offer">' + esc(d.offer) + '</p>' : '') +
+        (d.tiers ? '<ul class="xmas-popup__tiers">' + d.tiers.map(function (t) {
+          return '<li><span>' + esc(t[0]) + '</span><span class="xmas-popup__tier-price">' + esc(t[1]) + '</span></li>';
+        }).join('') + '</ul>' : '') +
+        '<p class="xmas-popup__terms">' + terms + '</p>' +
         '<p class="xmas-popup__how">Call, text, or stop by to purchase.</p>';
     } else {
       var n = state.next;
