@@ -17,6 +17,7 @@
        offer  - one line under the heading ("Buy 50 units, get 10 free.")
        tiers  - [label, price] rows, for deals with several prices
        terms  - replaces "Purchase Dec. X only. Book for later."
+       how    - replaces "Call, text, or stop by to purchase."
      A day with none of price/offer/tiers shows "Today's special" wording. ---- */
   var DEALS = [
     { date: '2026-12-09', name: 'Signature HydraFacial', price: '$99' },
@@ -31,7 +32,9 @@
     { date: '2026-12-18', name: 'IMAGE Skincare' },
     { date: '2026-12-21', name: 'Gift Cards', tiers: [['Buy $50', 'Get $10'], ['Buy $100', 'Get $25']],
       terms: 'Purchase Dec. 21 only.' },
-    { date: '2026-12-22', name: 'A Little Surprise' }
+    { date: '2026-12-22', name: 'A Little Surprise', price: 'Free', offer: 'Travel-size IMAGE Skincare product',
+      terms: 'Dec. 22 only, while supplies last.',
+      how: 'Come in for a service or make any purchase in person to receive your gift.' }
   ];
 
   var DELAY_MS = 3500;
@@ -116,7 +119,7 @@
           return '<li><span>' + esc(t[0]) + '</span><span class="xmas-popup__tier-price">' + esc(t[1]) + '</span></li>';
         }).join('') + '</ul>' : '') +
         '<p class="xmas-popup__terms">' + terms + '</p>' +
-        '<p class="xmas-popup__how">Call, text, or stop by to purchase.</p>';
+        '<p class="xmas-popup__how">' + esc(d.how || 'Call, text, or stop by to purchase.') + '</p>';
     } else {
       var n = state.next;
       main =
