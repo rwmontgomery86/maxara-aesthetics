@@ -11,7 +11,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Injectables — Maxará Aesthetics</title>
-  <meta name="description" content="Dysport&reg; neurotoxins and dermal fillers in Griffin, GA, administered by a licensed nurse practitioner at Maxará Aesthetics. Book your treatment directly, or start with a consultation if you're not sure what you need.">
+  <meta name="description" content="Dysport&reg; neurotoxins and dermal fillers in Griffin, GA, administered by a licensed nurse practitioner at Maxará Aesthetics. Book a treatment or a free 15-minute injection consultation with Lindsay Helms on Mondays.">
   <link rel="canonical" href="https://www.maxaraaesthetics.com/injectables.html">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="icon" href="assets/images/logos/Logo.png" type="image/png">
@@ -130,6 +130,68 @@
       max-width: 440px;
       margin-bottom: 2.5rem;
       line-height: 1.85;
+    }
+
+    /* Consultation and treatment paths share the existing Mangomint overlay. */
+    .consult-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .consult-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      max-width: 100%;
+      padding: 1rem 1.6rem;
+      background: var(--color-oyster);
+      color: var(--color-charcoal);
+      font: 400 0.76rem/1.5 var(--font-label);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      transition: background 0.25s ease;
+    }
+
+    .consult-link:hover { background: #e7d3ad; }
+    .consult-note { font-size: 0.86rem; line-height: 1.5; color: var(--color-oyster); }
+    .consult-treatment {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      font-size: 1rem;
+      color: var(--color-cream-pure);
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    .consult-link:focus-visible, .consult-treatment:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 4px;
+    }
+
+    .pricing__header .consult-link {
+      background: var(--color-walnut);
+      color: var(--color-cream-pure);
+      margin: 1.25rem 0 0.6rem;
+    }
+    .pricing__header .consult-link:hover { background: var(--color-charcoal); }
+    .pricing__header .consult-note { display: block; color: var(--color-walnut); }
+    .cta__content .consult-actions { align-items: center; }
+    #booking .cta__content { padding-block: 3rem; }
+    .inj-hero .inj-hero__text, .cta__content .consult-invite { margin-bottom: 1.4rem; }
+
+    @media (max-width: 1024px) {
+      .inj-hero__content { grid-row: 1; width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .consult-link { width: 100%; padding-inline: 0.75rem; letter-spacing: 0.12em; }
+      .consult-actions { align-items: center; text-align: center; }
+      .inj-hero__subtitle { margin-bottom: 1rem; }
     }
 
     .inj-hero .eyebrow {
@@ -763,7 +825,7 @@
       { "@type": "Question", "name": "How long do results last?", "acceptedAnswer": { "@type": "Answer", "text": "Neurotoxin results typically last 3 to 4 months, while most dermal fillers last 6 to 18 months depending on the product and treatment area, and Sculptra results can last two years or more. Lindsay can map out a maintenance plan that fits your goals and budget." } },
       { "@type": "Question", "name": "Is there any downtime?", "acceptedAnswer": { "@type": "Answer", "text": "Very little. You can return to most normal activities immediately. Minor redness, swelling, or bruising at injection sites can occur and typically resolves within a few days. Just hold off on facial treatments and face-down massages for 2 weeks. We'll send you home with simple aftercare guidance." } },
       { "@type": "Question", "name": "How should I plan other treatments around injections?", "acceptedAnswer": { "@type": "Answer", "text": "Wait at least 2 weeks after any injectable before facials, HydraFacials, chemical peels, microneedling, laser, IPL, or a massage where you lie face down. If you've had a peel, IPL, or anything else your skin needs to heal from, wait until it's fully healed before your injection appointment. A HydraFacial beforehand isn't required, but Lindsay recommends one so your skin comes in hydrated." } },
-      { "@type": "Question", "name": "Do I need a consultation first?", "acceptedAnswer": { "@type": "Answer", "text": "No. If you know what you'd like, book that service directly. Lindsay goes over your goals, health history, and plan at the start of your appointment. If you're not sure what you want, book a consultation and she'll walk you through your options. You won't be pressured into anything." } }
+      { "@type": "Question", "name": "Do I need a consultation first?", "acceptedAnswer": { "@type": "Answer", "text": "No. You can book a treatment directly. If you're still deciding, Lindsay offers a free 15-minute injection consultation on Mondays in Griffin. A card is required to reserve the consultation, with no payment due at booking." } }
     ]
   }
   </script>
@@ -840,8 +902,12 @@
       <p class="eyebrow">Neurotoxins &middot; Dermal Fillers</p>
       <h1 class="inj-hero__title">Injectables</h1>
       <p class="inj-hero__subtitle">in Griffin, GA</p>
-      <p class="inj-hero__text">Soften expression lines and restore natural volume with neurotoxins and dermal fillers, administered by a licensed nurse practitioner. The goal is for you to still look like you, just more rested. Not sure what you want yet? Book a consultation and Lindsay will walk you through your options.</p>
-      <a href="https://booking.mangomint.com/894344" target="_blank" class="btn btn--light"><span>Book Your Service</span></a>
+      <p class="inj-hero__text">Curious about wrinkle treatments or fillers? Meet with Lindsay Helms, FNP-C, for a free 15-minute consultation on Mondays in Griffin. Talk through your goals, options and pricing.</p>
+      <div class="consult-actions">
+        <a class="consult-link" href="https://booking.mangomint.com/894344?serviceId=210" target="_blank" rel="noopener" aria-describedby="heroConsultNote">Book a free consultation</a>
+        <small class="consult-note" id="heroConsultNote">Card required to reserve. No payment due at booking.</small>
+        <a class="consult-treatment" href="https://booking.mangomint.com/894344" target="_blank" rel="noopener">Book a treatment</a>
+      </div>
     </div>
   </section>
 
@@ -960,7 +1026,9 @@
     <div class="pricing__header reveal-up">
       <p class="eyebrow" id="pricingEyebrow">Investment</p>
       <h2 class="section-headline">Simple,<br><em>Honest Pricing</em></h2>
-      <p>Lindsay confirms your plan and exact price at your appointment, before anything starts.</p>
+      <p>Lindsay confirms your exact price before treatment. If you’re still deciding, book a free 15-minute consultation with Lindsay.</p>
+      <a class="consult-link" href="https://booking.mangomint.com/894344?serviceId=210" target="_blank" rel="noopener" aria-describedby="pricingConsultNote">Book a free consultation</a>
+      <small class="consult-note" id="pricingConsultNote">Card required to reserve. No payment due at booking.</small>
     </div>
 
     <div class="pricing__grid">
@@ -1194,7 +1262,7 @@
           <svg class="faq__chevron" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="faq__answer">
-          <p class="faq__answer-inner">No. If you know what you'd like, book that service directly. Lindsay goes over your goals, health history, and plan at the start of your appointment. If you're not sure what you want, book a consultation and she'll walk you through your options. You won't be pressured into anything.</p>
+          <p class="faq__answer-inner">No. You can book a treatment directly. If you're still deciding, Lindsay offers a free 15-minute injection consultation on Mondays in Griffin. A card is required to reserve the consultation, with no payment due at booking.</p>
         </div>
       </div>
     </div>
@@ -1211,8 +1279,12 @@
     <div class="cta__content" id="ctaContent">
       <p class="eyebrow">Book With Lindsay</p>
       <h2>Refreshed. Rested.<br><em>Still You.</em></h2>
-      <p>Book the treatment you want, or start with a consultation if you're still deciding. Lindsay currently sees clients on Mondays.</p>
-      <a href="https://booking.mangomint.com/894344" target="_blank" class="btn btn--light"><span>Book Your Service</span></a>
+      <p class="consult-invite">Lindsay offers free 15-minute consultations on Mondays in Griffin. If you know what you’d like, you can book a treatment directly.</p>
+      <div class="consult-actions">
+        <a class="consult-link" href="https://booking.mangomint.com/894344?serviceId=210" target="_blank" rel="noopener" aria-describedby="footerConsultNote">Book a free consultation</a>
+        <small class="consult-note" id="footerConsultNote">Card required to reserve. No payment due at booking.</small>
+        <a class="consult-treatment" href="https://booking.mangomint.com/894344" target="_blank" rel="noopener">Book a treatment</a>
+      </div>
     </div>
   </section>
 
