@@ -446,6 +446,8 @@ ul { list-style: none; }
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 55vh;
+  /* Content starts shifted 40px right for its scroll-in; without this it widens the page on phones */
+  overflow: hidden;
 }
 
 .feature-split--reverse {
