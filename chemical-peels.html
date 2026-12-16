@@ -939,6 +939,27 @@
         gap: 0.35rem;
       }
     }
+
+/* ============================================================
+       HERO OFFER — offer and booking link come first on phones
+    ============================================================ */
+    #cpHero .cp-hero__text { color: var(--color-cream-pure); margin-bottom: 1.25rem; }
+    #cpHero .cp-hero__text strong { font-size: 1.125rem; }
+    #cpHero .cp-hero__options {
+      display: block;
+      width: fit-content;
+      padding-block: .875rem;
+      color: var(--color-cream-pure);
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+    #tiers { scroll-margin-top: 6rem; }
+
+    @media (max-width: 1024px) {
+      #cpHero .cp-hero__content { order: -1; width: 100%; }
+      #cpHero .cp-hero__subtitle { margin-bottom: 1rem; }
+      #cpHero .btn { max-width: 100%; white-space: normal; text-align: center; }
+    }
   </style>
 
   <!-- Structured Data: Service + FAQ + Breadcrumbs -->
@@ -1057,8 +1078,12 @@
       <p class="eyebrow">Professional Skin Resurfacing</p>
       <h1 class="cp-hero__title">Chemical Peels</h1>
       <p class="cp-hero__subtitle">in Griffin, GA</p>
-      <p class="cp-hero__text">Our medium-depth Jessner peels remove dull, damaged outer layers of skin to treat hyperpigmentation, fine lines, and rough texture. Your skin comes out smoother and more even in tone.</p>
-      <a href="https://booking.mangomint.com/894344" target="_blank" class="btn btn--light"><span>Book Now</span></a>
+      <p class="cp-hero__text">
+        <strong>Face &amp; neck Jessner peel &middot; $125</strong><br>
+        45 minutes &middot; Take-home aftercare kit included
+      </p>
+      <a class="btn btn--light" target="_blank" rel="noopener" href="https://booking.mangomint.com/894344?serviceId=118"><span>Book Face &amp; Neck &ndash; $125</span></a>
+      <a class="cp-hero__options" href="#tiers">See all peel options and prices</a>
     </div>
   </section>
 
@@ -1201,7 +1226,7 @@
         </div>
       </div>
 
-      <div class="tiers__panel" data-panel="chest">
+      <div class="tiers__panel" data-panel="chest" inert>
         <div class="tiers__panel-content">
           <h3 class="tiers__tier-name">Chest</h3>
           <p class="tiers__tier-tagline">$125 &nbsp;&middot;&nbsp; 45 Minutes</p>
@@ -1220,7 +1245,7 @@
         </div>
       </div>
 
-      <div class="tiers__panel" data-panel="body">
+      <div class="tiers__panel" data-panel="body" inert>
         <div class="tiers__panel-content">
           <h3 class="tiers__tier-name">Body</h3>
           <p class="tiers__tier-tagline">$150 &nbsp;&middot;&nbsp; 60 Minutes</p>
@@ -1521,7 +1546,7 @@
       <p class="eyebrow">Reserve Your Treatment</p>
       <h2>Your Skin's Renewal<br><em>Awaits.</em></h2>
       <p>Book your chemical peel for smoother, brighter, more even-toned skin.</p>
-      <a href="https://booking.mangomint.com/894344" target="_blank" class="btn btn--light"><span>Book Your Chemical Peel</span></a>
+      <a href="#tiers" class="btn btn--light"><span>Choose Your Peel</span></a>
     </div>
   </section>
 
@@ -1735,9 +1760,10 @@
         tabEl.setAttribute('aria-selected', 'true');
 
         panels.querySelectorAll('.tiers__panel').forEach(p => {
-          p.classList.remove('active');
+          const isTarget = p.dataset.panel === target;
+          p.classList.toggle('active', isTarget);
+          p.inert = !isTarget; // keeps the unselected peels' booking links out of the Tab order
         });
-        panels.querySelector(`[data-panel="${target}"]`).classList.add('active');
 
         moveIndicator(tabEl);
       }
