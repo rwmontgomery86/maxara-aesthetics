@@ -99,6 +99,10 @@ Icons are inline SVGs — no icon library.
 - **Seasonal popups:** `assets/js/<name>-popup.js` builds its own markup; each page includes it with one `<script>` tag before `</body>`, and its CSS lives at the end of `styles.css`. The 10 Days of Christmas popup (deals list at the top of `christmas-popup.js`; preview a day with `?xmas=2026-12-14`) switches itself off after Dec 22, 2026; remove the file, its script tags and its CSS afterwards
 - **Contact:** 504 S 8th St, Griffin, GA 30224 | (770) 796-7418 | info@maxaraaesthetics.com
 
+## Paused Services
+
+- **Ultherapy** (hidden since Dec 2026, coming back later): removed from `advanced-skincare.html`, `index.html` and `llms.txt` in the single commit titled "Hide Ultherapy until it is offered". To bring it back, `git revert` that commit, then confirm prices and the booking link. `ultherapy-treatment.jpg` is kept in `assets/images/advanced-skincare/`
+
 ## Key Conventions
 
 - Shared styles go in `styles.css`; page-specific styles stay embedded in the HTML file
