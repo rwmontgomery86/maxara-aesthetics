@@ -363,9 +363,9 @@
 
     .results__grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2rem;
-      max-width: 1200px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5rem 2rem;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -373,8 +373,7 @@
       text-align: center;
     }
 
-    .results__card:nth-child(2) { transition-delay: 0.1s; }
-    .results__card:nth-child(3) { transition-delay: 0.2s; }
+    .results__card:nth-child(even) { transition-delay: 0.1s; }
 
     .results__photo {
       position: relative;
@@ -428,6 +427,21 @@
 
     .results__tag--before { top: 0.75rem; }
     .results__tag--after { top: calc(50% + 0.75rem); }
+
+    /* Before on the left, after on the right */
+    .results__photo--side::after {
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 2px);
+      right: auto;
+      width: 4px;
+      height: auto;
+    }
+
+    .results__photo--side .results__tag--after {
+      top: 0.75rem;
+      left: calc(50% + 0.75rem);
+    }
 
     .results__views {
       display: flex;
@@ -485,7 +499,7 @@
       line-height: 1.7;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 700px) {
       .results__grid {
         grid-template-columns: 1fr;
         gap: 3rem;
@@ -1057,12 +1071,12 @@
   <section class="inj-hero" id="injHero">
     <div class="inj-hero__images">
       <div class="inj-hero__img-main img-placeholder">
-        <span class="img-placeholder__label">hero-lip-treatment.jpg</span>
-        <img src="assets/images/injectables/hero-lip-treatment.jpg" alt="Nurse practitioner giving a client a lip treatment at Maxará Aesthetics" onerror="this.classList.add('img-hidden')">
+        <span class="img-placeholder__label">hero-lip-filler.jpg</span>
+        <img src="assets/images/injectables/hero-lip-filler.jpg" alt="Nurse practitioner in a Maxará Aesthetics jacket giving a client a lip injection" onerror="this.classList.add('img-hidden')">
       </div>
       <div class="inj-hero__img-accent img-placeholder">
-        <span class="img-placeholder__label">treatment-room.jpg</span>
-        <img src="assets/images/generic/treatment-room.jpg" alt="Treatment room at Maxará Aesthetics" onerror="this.classList.add('img-hidden')">
+        <span class="img-placeholder__label">injection-room.jpg</span>
+        <img src="assets/images/injectables/injection-room.jpg" alt="Injection room at Maxará Aesthetics, with a treatment chair and softly lit shelves" onerror="this.classList.add('img-hidden')">
       </div>
     </div>
     <div class="inj-hero__content">
@@ -1191,7 +1205,8 @@
        TODO: add when each "after" was taken, plus the product and
        amount, to the captions once Lindsay confirms them.
        New photos: confirm the client's signed marketing authorization,
-       save square (before on top, after below) and strip the location
+       save square (before on top, after below; or before on the
+       left with results__photo--side) and strip the location
        data first.
   ============================================================ -->
   <section class="results" id="results">
@@ -1227,6 +1242,16 @@
         </div>
         <h3 class="results__name">Frown Lines</h3>
         <p class="results__desc">Trying to frown in both photos, before and after a neurotoxin treatment.</p>
+      </article>
+
+      <article class="results__card reveal-up">
+        <div class="results__photo results__photo--side">
+          <img class="results__img is-active" loading="lazy" src="assets/images/injectables/results-crows-feet.jpg" width="1000" height="1000" alt="Client smiling before and after Dysport, seen from the side; the crow's feet beside the eye look softer in the after photo">
+          <span class="results__tag results__tag--before">Before</span>
+          <span class="results__tag results__tag--after">After</span>
+        </div>
+        <h3 class="results__name">Crow's Feet</h3>
+        <p class="results__desc">The same smile, before and a few days after Dysport&reg;.</p>
       </article>
 
       <article class="results__card reveal-up">
