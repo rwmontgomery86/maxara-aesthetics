@@ -125,11 +125,11 @@
     }
 
     .as-hero__text {
-      font-size: 0.97rem;
-      color: rgba(245, 240, 232, 0.72);
+      font-size: max(0.97rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
       max-width: 440px;
       margin-bottom: 2.5rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .as-hero .eyebrow {
@@ -164,8 +164,8 @@
     }
 
     .concerns__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .concerns__grid {
@@ -239,8 +239,8 @@
     }
 
     .concerns__desc {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.68);
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
       line-height: 1.7;
     }
 
@@ -268,8 +268,8 @@
     }
 
     .tiers__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .tiers__tabs {
@@ -283,11 +283,11 @@
 
     .tiers__tab {
       font-family: var(--font-label);
-      font-size: 0.65rem;
-      font-weight: 300;
-      letter-spacing: 0.3em;
+      font-size: max(0.65rem, var(--text-label));
+      font-weight: var(--text-weight);
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.5);
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
       padding: 1rem 2rem;
       cursor: pointer;
       background: none;
@@ -352,18 +352,18 @@
 
     .tiers__tier-tagline {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 1.5rem;
     }
 
     .tiers__tier-desc {
-      font-size: 0.95rem;
-      color: rgba(44, 44, 44, 0.72);
+      font-size: max(0.95rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.72, var(--text-alpha)));
       margin-bottom: 2rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .tiers__tier-features {
@@ -372,8 +372,8 @@
 
     .tiers__tier-features li {
       font-family: var(--font-label);
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
+      font-size: max(0.62rem, var(--text-label));
+      letter-spacing: calc(0.22em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       padding: 0.7rem 0;
@@ -417,19 +417,19 @@
 
     .tiers__image-placeholder span {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(245, 240, 232, 0.3);
+      color: rgba(245, 240, 232, max(0.3, var(--text-alpha)));
     }
 
     .tiers__note {
       text-align: center;
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
       margin-top: 2.5rem;
     }
 
@@ -456,8 +456,8 @@
     }
 
     .quiz-section__header p {
-      color: rgba(44, 44, 44, 0.6);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.6, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .quiz {
@@ -534,9 +534,9 @@
       background: transparent;
       cursor: pointer;
       font-family: var(--font-label);
-      font-size: 0.62rem;
-      font-weight: 300;
-      letter-spacing: 0.22em;
+      font-size: max(0.62rem, var(--text-label));
+      font-weight: var(--text-weight);
+      letter-spacing: calc(0.22em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-charcoal);
       text-align: left;
@@ -566,8 +566,8 @@
 
     .quiz__result-label {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.35em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.35em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 0.75rem;
@@ -581,18 +581,18 @@
     }
 
     .quiz__result-desc {
-      font-size: 0.93rem;
-      color: rgba(44, 44, 44, 0.7);
+      font-size: max(0.93rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.7, var(--text-alpha)));
       margin-bottom: 2rem;
-      line-height: 1.8;
+      line-height: min(1.8, var(--text-leading));
     }
 
     .quiz__retake {
       display: inline-block;
       margin-top: 1.25rem;
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-gold);
       cursor: pointer;
@@ -723,7 +723,7 @@
 
       .tiers__tab {
         padding: 0.85rem 1.2rem;
-        font-size: 0.58rem;
+        font-size: max(0.58rem, var(--text-label));
       }
 
       .tiers__tier-name {
@@ -758,7 +758,7 @@
       }
 
       .as-hero__text {
-        font-size: 0.92rem;
+        font-size: max(0.92rem, var(--text-body));
         margin-bottom: 2rem;
       }
 
@@ -783,9 +783,9 @@
       }
 
       .tiers__tab {
-        padding: 0.75rem 1rem;
-        font-size: 0.55rem;
-        letter-spacing: 0.22em;
+        padding: 0.85rem 0.4rem; /* keeps all three tabs on one row */
+        font-size: max(0.55rem, var(--text-label));
+        letter-spacing: calc(0.18em * var(--label-tracking));
       }
 
       .tiers__panel-image .tiers__image-placeholder {

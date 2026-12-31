@@ -42,10 +42,10 @@
   <style>
     .policy-content__disclaimer {
       font-family: var(--font-body);
-      font-size: 0.88rem;
-      font-weight: 300;
-      line-height: 1.9;
-      color: rgba(44, 44, 44, 0.65);
+      font-size: max(0.88rem, var(--text-body));
+      font-weight: var(--text-weight);
+      line-height: min(1.9, var(--text-leading));
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
       text-transform: uppercase;
       letter-spacing: 0.02em;
       margin-top: 2.5rem;

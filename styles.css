@@ -20,6 +20,27 @@
   --font-body:    'Lato', system-ui, sans-serif;
 
   --ease-expo:    cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Readable text on phones. Text rules use these as minimums, for example
+     font-size: max(0.95rem, var(--text-body)). These values change nothing on
+     larger screens; the phone values are just below. */
+  --text-body:      0rem;  /* smallest body text */
+  --text-label:     0rem;  /* smallest uppercase label */
+  --text-weight:    300;
+  --text-leading:   2;     /* loosest line height */
+  --text-alpha:     0;     /* faintest text color */
+  --label-tracking: 1;     /* label letter-spacing multiplier */
+}
+
+@media (max-width: 768px) {
+  :root {
+    --text-body:      1rem;
+    --text-label:     0.6875rem;
+    --text-weight:    400;
+    --text-leading:   1.7;
+    --text-alpha:     0.85;
+    --label-tracking: 0.75;
+  }
 }
 
 /* ============================================================
@@ -36,8 +57,8 @@ body {
   background: var(--color-oyster);
   color: var(--color-charcoal);
   font-family: var(--font-body);
-  font-weight: 300;
-  line-height: 1.85;
+  font-weight: var(--text-weight);
+  line-height: min(1.85, var(--text-leading));
   overflow-x: hidden;
 }
 
@@ -344,9 +365,9 @@ ul { list-style: none; }
 ============================================================ */
 .eyebrow {
   font-family: var(--font-label);
-  font-size: 0.65rem;
-  font-weight: 300;
-  letter-spacing: 0.42em;
+  font-size: max(0.65rem, var(--text-label));
+  font-weight: var(--text-weight);
+  letter-spacing: calc(0.42em * var(--label-tracking));
   text-transform: uppercase;
   color: var(--color-terracotta);
   display: flex;
@@ -385,9 +406,9 @@ ul { list-style: none; }
 .btn {
   display: inline-block;
   font-family: var(--font-label);
-  font-size: 0.63rem;
-  font-weight: 300;
-  letter-spacing: 0.32em;
+  font-size: max(0.63rem, var(--text-label));
+  font-weight: var(--text-weight);
+  letter-spacing: calc(0.32em * var(--label-tracking));
   text-transform: uppercase;
   padding: 1rem 2.5rem;
   border: 1px solid currentColor;
@@ -470,10 +491,10 @@ ul { list-style: none; }
 
 .img-placeholder__label {
   font-family: var(--font-label);
-  font-size: 0.55rem;
-  letter-spacing: 0.25em;
+  font-size: max(0.55rem, var(--text-label));
+  letter-spacing: calc(0.25em * var(--label-tracking));
   text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.35);
+  color: rgba(245, 240, 232, max(0.35, var(--text-alpha)));
   text-align: center;
   padding: 1rem;
   line-height: 1.8;
@@ -526,9 +547,9 @@ ul { list-style: none; }
 
 .marquee-strip__track span {
   font-family: var(--font-label);
-  font-size: 0.62rem;
-  font-weight: 300;
-  letter-spacing: 0.38em;
+  font-size: max(0.62rem, var(--text-label));
+  font-weight: var(--text-weight);
+  letter-spacing: calc(0.38em * var(--label-tracking));
   text-transform: uppercase;
   color: var(--color-gold);
   white-space: nowrap;
@@ -595,10 +616,10 @@ ul { list-style: none; }
 
 .feature-split__media-placeholder span {
   font-family: var(--font-label);
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
+  font-size: max(0.6rem, var(--text-label));
+  letter-spacing: calc(0.3em * var(--label-tracking));
   text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.3);
+  color: rgba(245, 240, 232, max(0.3, var(--text-alpha)));
 }
 
 .feature-split__content {
@@ -642,14 +663,14 @@ ul { list-style: none; }
 }
 
 .feature-split__content p {
-  font-size: 0.95rem;
-  line-height: 1.9;
+  font-size: max(0.95rem, var(--text-body));
+  line-height: min(1.9, var(--text-leading));
   margin-bottom: 1.25rem;
-  color: rgba(44, 44, 44, 0.72);
+  color: rgba(44, 44, 44, max(0.72, var(--text-alpha)));
 }
 
 .feature-split__content--walnut p {
-  color: rgba(245, 240, 232, 0.72);
+  color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
 }
 
 /* ============================================================
@@ -700,7 +721,7 @@ ul { list-style: none; }
      regardless of the span class. -webkit-text-fill-color is required
      to override iOS Safari's default system-blue button text. */
   font-family: var(--font-body);
-  font-size: 0.97rem;
+  font-size: max(0.97rem, var(--text-body));
   font-weight: 400;
   line-height: 1.5;
   color: var(--color-charcoal);
@@ -709,7 +730,7 @@ ul { list-style: none; }
 
 .faq__question-label {
   font-family: var(--font-body);
-  font-size: 0.97rem;
+  font-size: max(0.97rem, var(--text-body));
   font-weight: 400;
   color: var(--color-charcoal);
   line-height: 1.5;
@@ -739,11 +760,16 @@ ul { list-style: none; }
   max-height: 300px;
 }
 
+/* Phone text runs longer, so give open answers more room */
+@media (max-width: 768px) {
+  .faq__item.open .faq__answer { max-height: 600px; }
+}
+
 .faq__answer-inner {
   padding-bottom: 1.5rem;
-  font-size: 0.93rem;
-  color: rgba(44, 44, 44, 0.68);
-  line-height: 1.85;
+  font-size: max(0.93rem, var(--text-body));
+  color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
+  line-height: min(1.85, var(--text-leading));
 }
 
 /* ============================================================
@@ -808,8 +834,8 @@ ul { list-style: none; }
 }
 
 .cta__content p {
-  font-size: 0.95rem;
-  color: rgba(245, 240, 232, 0.72);
+  font-size: max(0.95rem, var(--text-body));
+  color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
   margin-bottom: 2.5rem;
   letter-spacing: 0.02em;
 }
@@ -824,9 +850,9 @@ ul { list-style: none; }
 
 .policy-header__eyebrow {
   font-family: var(--font-label);
-  font-size: 0.65rem;
-  font-weight: 300;
-  letter-spacing: 0.42em;
+  font-size: max(0.65rem, var(--text-label));
+  font-weight: var(--text-weight);
+  letter-spacing: calc(0.42em * var(--label-tracking));
   text-transform: uppercase;
   color: var(--color-terracotta);
   margin-bottom: 1.5rem;
@@ -842,9 +868,9 @@ ul { list-style: none; }
 
 .policy-header__date {
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 300;
-  color: rgba(44, 44, 44, 0.5);
+  font-size: max(0.88rem, var(--text-body));
+  font-weight: var(--text-weight);
+  color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
   margin-top: 1.25rem;
 }
 
@@ -863,9 +889,9 @@ ul { list-style: none; }
 
 .policy-content__intro {
   font-family: var(--font-body);
-  font-size: 0.95rem;
-  font-weight: 300;
-  line-height: 1.9;
+  font-size: max(0.95rem, var(--text-body));
+  font-weight: var(--text-weight);
+  line-height: min(1.9, var(--text-leading));
   color: var(--color-charcoal);
   margin-bottom: 3rem;
 }
@@ -893,9 +919,9 @@ ul { list-style: none; }
 
 .policy-content p {
   font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 300;
-  line-height: 1.9;
+  font-size: max(0.92rem, var(--text-body));
+  font-weight: var(--text-weight);
+  line-height: min(1.9, var(--text-leading));
   color: rgba(44, 44, 44, 0.85);
   margin-bottom: 1rem;
 }
@@ -913,9 +939,9 @@ ul { list-style: none; }
 
 .policy-content ul li {
   font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 300;
-  line-height: 1.9;
+  font-size: max(0.92rem, var(--text-body));
+  font-weight: var(--text-weight);
+  line-height: min(1.9, var(--text-leading));
   color: rgba(44, 44, 44, 0.85);
   padding-left: 1.25rem;
   position: relative;
@@ -939,9 +965,9 @@ ul { list-style: none; }
 
 .policy-content ol li {
   font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 300;
-  line-height: 1.9;
+  font-size: max(0.92rem, var(--text-body));
+  font-weight: var(--text-weight);
+  line-height: min(1.9, var(--text-leading));
   color: rgba(44, 44, 44, 0.85);
   margin-bottom: 0.5rem;
   padding-left: 0.25rem;
@@ -974,10 +1000,10 @@ ul { list-style: none; }
 
 .policy-content__copyright {
   font-family: var(--font-label);
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
+  font-size: max(0.62rem, var(--text-label));
+  letter-spacing: calc(0.22em * var(--label-tracking));
   text-transform: uppercase;
-  color: rgba(44, 44, 44, 0.35);
+  color: rgba(44, 44, 44, max(0.35, var(--text-alpha)));
   margin-top: 3rem;
   text-align: center;
 }
@@ -1024,10 +1050,10 @@ ul { list-style: none; }
 
 .footer__social a {
   font-family: var(--font-label);
-  font-size: 0.58rem;
-  letter-spacing: 0.28em;
+  font-size: max(0.58rem, var(--text-label));
+  letter-spacing: calc(0.28em * var(--label-tracking));
   text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.45);
+  color: rgba(245, 240, 232, max(0.45, var(--text-alpha)));
   transition: color 0.3s;
 }
 
@@ -1035,8 +1061,8 @@ ul { list-style: none; }
 
 .footer__col-title {
   font-family: var(--font-label);
-  font-size: 0.6rem;
-  letter-spacing: 0.36em;
+  font-size: max(0.6rem, var(--text-label));
+  letter-spacing: calc(0.36em * var(--label-tracking));
   text-transform: uppercase;
   color: var(--color-gold);
   margin-bottom: 1.5rem;
@@ -1050,9 +1076,9 @@ ul { list-style: none; }
 
 .footer__links a {
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 300;
-  color: rgba(245, 240, 232, 0.55);
+  font-size: max(0.88rem, var(--text-body));
+  font-weight: var(--text-weight);
+  color: rgba(245, 240, 232, max(0.55, var(--text-alpha)));
   transition: color 0.3s;
 }
 
@@ -1067,22 +1093,22 @@ ul { list-style: none; }
 
 .footer__contact-label {
   font-family: var(--font-label);
-  font-size: 0.58rem;
-  letter-spacing: 0.28em;
+  font-size: max(0.58rem, var(--text-label));
+  letter-spacing: calc(0.28em * var(--label-tracking));
   text-transform: uppercase;
   color: var(--color-terracotta);
 }
 
 .footer__contact-value {
   font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 300;
-  color: rgba(245, 240, 232, 0.6);
+  font-size: max(0.88rem, var(--text-body));
+  font-weight: var(--text-weight);
+  color: rgba(245, 240, 232, max(0.6, var(--text-alpha)));
 }
 
 a.footer__contact-value {
   text-decoration: none;
-  color: rgba(245, 240, 232, 0.6);
+  color: rgba(245, 240, 232, max(0.6, var(--text-alpha)));
   transition: color 0.3s ease;
 }
 
@@ -1100,10 +1126,10 @@ a.footer__contact-value:hover {
 
 .footer__copy {
   font-family: var(--font-label);
-  font-size: 0.58rem;
-  letter-spacing: 0.22em;
+  font-size: max(0.58rem, var(--text-label));
+  letter-spacing: calc(0.22em * var(--label-tracking));
   text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.3);
+  color: rgba(245, 240, 232, max(0.3, var(--text-alpha)));
 }
 
 .footer__legal {
@@ -1113,10 +1139,10 @@ a.footer__contact-value:hover {
 
 .footer__legal a {
   font-family: var(--font-label);
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
+  font-size: max(0.58rem, var(--text-label));
+  letter-spacing: calc(0.2em * var(--label-tracking));
   text-transform: uppercase;
-  color: rgba(245, 240, 232, 0.3);
+  color: rgba(245, 240, 232, max(0.3, var(--text-alpha)));
   transition: color 0.3s;
 }
 

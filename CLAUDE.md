@@ -69,6 +69,9 @@ The nav, footer, loader, and scroll bar HTML markup is copy-pasted into every HT
 - **Labels/eyebrows:** Josefin Sans (100/300/400), uppercase, letter-spacing 0.15em
 - **Body:** Lato (300/400)
 
+### Readable text on phones
+At 768px and under, body text is at least 16px, Regular weight and darker; labels are at least 11px. The minimums are the `--text-*` and `--label-tracking` variables at the top of `styles.css`, and larger screens ignore them. New text rules should use them, for example `font-size: max(0.95rem, var(--text-body))`, `font-weight: var(--text-weight)`, `color: rgba(44, 44, 44, max(0.7, var(--text-alpha)))`
+
 ### Responsive Breakpoints
 - 1100px — tablet
 - 768px — mobile (hamburger nav activates)

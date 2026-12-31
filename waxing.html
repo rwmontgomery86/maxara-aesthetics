@@ -125,11 +125,11 @@
     }
 
     .wx-hero__text {
-      font-size: 0.97rem;
-      color: rgba(245, 240, 232, 0.72);
+      font-size: max(0.97rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
       max-width: 440px;
       margin-bottom: 2.5rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .wx-hero .eyebrow {
@@ -163,8 +163,8 @@
     }
 
     .wx-combo-section__header p {
-      color: rgba(44, 44, 44, 0.6);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.6, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .wx-combo {
@@ -187,9 +187,9 @@
 
     .wx-combo__group-label {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      font-weight: 300;
-      letter-spacing: 0.3em;
+      font-size: max(0.6rem, var(--text-label));
+      font-weight: var(--text-weight);
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-gold);
       margin-bottom: 0.75rem;
@@ -270,8 +270,8 @@
     }
 
     .wx-combo__item-desc {
-      font-size: 0.82rem;
-      color: rgba(44, 44, 44, 0.55);
+      font-size: max(0.82rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.55, var(--text-alpha)));
       line-height: 1.5;
     }
 
@@ -292,10 +292,10 @@
 
     .wx-combo__item-duration {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      font-weight: 300;
-      letter-spacing: 0.1em;
-      color: rgba(44, 44, 44, 0.4);
+      font-size: max(0.6rem, var(--text-label));
+      font-weight: var(--text-weight);
+      letter-spacing: calc(0.1em * var(--label-tracking));
+      color: rgba(44, 44, 44, max(0.4, var(--text-alpha)));
     }
 
     .wx-combo__summary {
@@ -320,10 +320,10 @@
 
     .wx-combo__summary-label {
       font-family: var(--font-label);
-      font-size: 0.52rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.52rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.4);
+      color: rgba(44, 44, 44, max(0.4, var(--text-alpha)));
     }
 
     .wx-combo__summary-value {
@@ -341,8 +341,8 @@
 
     .wx-combo__reset {
       font-family: var(--font-label);
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.55rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-gold);
       background: none;
@@ -385,8 +385,8 @@
     }
 
     .tiers__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .tiers__tabs {
@@ -400,11 +400,11 @@
 
     .tiers__tab {
       font-family: var(--font-label);
-      font-size: 0.65rem;
-      font-weight: 300;
-      letter-spacing: 0.3em;
+      font-size: max(0.65rem, var(--text-label));
+      font-weight: var(--text-weight);
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.5);
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
       padding: 1rem 2.5rem;
       cursor: pointer;
       background: none;
@@ -469,10 +469,10 @@
     }
 
     .tiers__panel-desc {
-      font-size: 0.95rem;
-      color: rgba(44, 44, 44, 0.72);
+      font-size: max(0.95rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.72, var(--text-alpha)));
       margin-bottom: 2rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     /* Service list within tier panels */
@@ -507,8 +507,8 @@
     }
 
     .wx-service-item__desc {
-      font-size: 0.85rem;
-      color: rgba(44, 44, 44, 0.55);
+      font-size: max(0.85rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.55, var(--text-alpha)));
       line-height: 1.5;
     }
 
@@ -528,10 +528,10 @@
 
     .wx-service-item__duration {
       font-family: var(--font-label);
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.55rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
     }
 
     .tiers__panel-image {
@@ -560,19 +560,19 @@
 
     .tiers__image-placeholder span {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(245, 240, 232, 0.3);
+      color: rgba(245, 240, 232, max(0.3, var(--text-alpha)));
     }
 
     .tiers__note {
       text-align: center;
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
       margin-top: 2.5rem;
     }
 
@@ -680,7 +680,7 @@
       }
 
       .wx-combo__item-desc {
-        font-size: 0.75rem;
+        font-size: max(0.75rem, var(--text-body));
       }
 
       .wx-combo__item-meta {
@@ -716,7 +716,7 @@
 
       .tiers__tab {
         padding: 0.85rem 1.4rem;
-        font-size: 0.6rem;
+        font-size: max(0.6rem, var(--text-label));
       }
 
       .tiers__panel-title {
@@ -733,7 +733,7 @@
       }
 
       .wx-service-item__desc {
-        font-size: 0.78rem;
+        font-size: max(0.78rem, var(--text-body));
       }
 
       .wx-service-item__meta {
@@ -764,7 +764,7 @@
       }
 
       .wx-hero__text {
-        font-size: 0.92rem;
+        font-size: max(0.92rem, var(--text-body));
         margin-bottom: 2rem;
       }
 

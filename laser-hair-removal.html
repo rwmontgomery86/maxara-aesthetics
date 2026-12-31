@@ -125,11 +125,11 @@
     }
 
     .lhr-hero__text {
-      font-size: 0.97rem;
-      color: rgba(245, 240, 232, 0.72);
+      font-size: max(0.97rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
       max-width: 440px;
       margin-bottom: 2.5rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .lhr-hero .eyebrow {
@@ -163,10 +163,10 @@
 
     .lhr-hero__stat-label {
       font-family: var(--font-label);
-      font-size: 0.5rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.5rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(245, 240, 232, 0.5);
+      color: rgba(245, 240, 232, max(0.5, var(--text-alpha)));
     }
 
     
@@ -193,8 +193,8 @@
     }
 
     .concerns__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .concerns__grid {
@@ -268,8 +268,8 @@
     }
 
     .concerns__desc {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.68);
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
       line-height: 1.7;
     }
 
@@ -297,8 +297,8 @@
     }
 
     .tiers__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .tiers__tabs {
@@ -312,11 +312,11 @@
 
     .tiers__tab {
       font-family: var(--font-label);
-      font-size: 0.65rem;
-      font-weight: 300;
-      letter-spacing: 0.3em;
+      font-size: max(0.65rem, var(--text-label));
+      font-weight: var(--text-weight);
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.5);
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
       padding: 1rem 2.5rem;
       cursor: pointer;
       background: none;
@@ -381,18 +381,18 @@
 
     .tiers__tier-tagline {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 1.5rem;
     }
 
     .tiers__tier-desc {
-      font-size: 0.95rem;
-      color: rgba(44, 44, 44, 0.72);
+      font-size: max(0.95rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.72, var(--text-alpha)));
       margin-bottom: 2rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .tiers__tier-features {
@@ -401,8 +401,8 @@
 
     .tiers__tier-features li {
       font-family: var(--font-label);
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
+      font-size: max(0.62rem, var(--text-label));
+      letter-spacing: calc(0.22em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       padding: 0.7rem 0;
@@ -437,10 +437,10 @@
 
     .tiers__price-duration {
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.5);
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
     }
 
     .tiers__panel-image {
@@ -468,19 +468,19 @@
 
     .tiers__image-placeholder span {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(245, 240, 232, 0.3);
+      color: rgba(245, 240, 232, max(0.3, var(--text-alpha)));
     }
 
     .tiers__note {
       text-align: center;
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
       margin-top: 2.5rem;
     }
 
@@ -513,8 +513,8 @@
     }
 
     .journey-section__header p {
-      color: rgba(44, 44, 44, 0.6);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.6, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .journey {
@@ -584,10 +584,10 @@
 
     .journey__marker-label {
       font-family: var(--font-label);
-      font-size: 0.52rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.52rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
       margin-top: 12px;
       white-space: nowrap;
       transition: color 0.3s;
@@ -617,8 +617,8 @@
 
     .journey__panel-label {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 0.5rem;
@@ -634,15 +634,15 @@
     }
 
     .journey__panel-text {
-      font-size: 0.93rem;
-      color: rgba(44, 44, 44, 0.7);
-      line-height: 1.85;
+      font-size: max(0.93rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.7, var(--text-alpha)));
+      line-height: min(1.85, var(--text-leading));
     }
 
     .journey__panel-subtitle {
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       margin-bottom: 0.75rem;
@@ -655,8 +655,8 @@
 
     .journey__panel-dos li {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       padding: 0.5rem 0;
@@ -691,8 +691,8 @@
       border: none;
       cursor: pointer;
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-gold);
       transition: color 0.3s;
@@ -718,10 +718,10 @@
 
     .journey__step-count {
       font-family: var(--font-label);
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.55rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.4);
+      color: rgba(44, 44, 44, max(0.4, var(--text-alpha)));
     }
 
     
@@ -734,8 +734,8 @@
 
     .aftercare-list li {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.22em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       padding: 0.55rem 0;
@@ -799,8 +799,8 @@
     }
 
     .packages__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .packages__grid {
@@ -839,9 +839,9 @@
     .packages__card-badge {
       display: inline-block;
       font-family: var(--font-label);
-      font-size: 0.5rem;
+      font-size: max(0.5rem, var(--text-label));
       font-weight: 400;
-      letter-spacing: 0.25em;
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
       background: var(--color-terracotta);
       color: var(--color-cream-pure);
@@ -857,8 +857,8 @@
 
     .packages__card-label {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 0.35rem;
@@ -874,8 +874,8 @@
     }
 
     .packages__card-desc {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.65);
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
       line-height: 1.7;
       margin-bottom: 1.5rem;
     }
@@ -899,8 +899,8 @@
 
     .packages__pricing-tier {
       font-family: var(--font-label);
-      font-size: 0.55rem;
-      letter-spacing: 0.22em;
+      font-size: max(0.55rem, var(--text-label));
+      letter-spacing: calc(0.22em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       min-width: 60px;
@@ -915,16 +915,16 @@
 
     .packages__pricing-original {
       font-family: var(--font-label);
-      font-size: 0.52rem;
-      letter-spacing: 0.15em;
-      color: rgba(44, 44, 44, 0.4);
+      font-size: max(0.52rem, var(--text-label));
+      letter-spacing: calc(0.15em * var(--label-tracking));
+      color: rgba(44, 44, 44, max(0.4, var(--text-alpha)));
       text-decoration: line-through;
     }
 
     .packages__pricing-save {
       font-family: var(--font-label);
-      font-size: 0.52rem;
-      letter-spacing: 0.18em;
+      font-size: max(0.52rem, var(--text-label));
+      letter-spacing: calc(0.18em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       font-weight: 400;
@@ -932,8 +932,8 @@
 
     .packages__card-bonus {
       font-family: var(--font-label);
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.55rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-gold);
       padding: 0.75rem 0;
@@ -951,8 +951,8 @@
     }
 
     .packages__card-note {
-      font-size: 0.82rem;
-      color: rgba(44, 44, 44, 0.55);
+      font-size: max(0.82rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.55, var(--text-alpha)));
       line-height: 1.65;
       font-style: italic;
       margin-bottom: 1.5rem;
@@ -976,8 +976,8 @@
       width: 100%;
       text-align: center;
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       border: 1px solid rgba(184, 154, 90, 0.35);
@@ -1002,10 +1002,10 @@
 
     .packages__contact-label {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.5);
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
       margin-bottom: 0.75rem;
     }
 
@@ -1018,8 +1018,8 @@
 
     .packages__contact-methods a {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       text-decoration: none;
@@ -1031,13 +1031,13 @@
     }
 
     .packages__contact-methods span.packages__dot {
-      color: rgba(44, 44, 44, 0.25);
-      font-size: 0.7rem;
+      color: rgba(44, 44, 44, max(0.25, var(--text-alpha)));
+      font-size: max(0.7rem, var(--text-body));
     }
 
     .packages__contact-note {
-      font-size: 0.82rem;
-      color: rgba(44, 44, 44, 0.5);
+      font-size: max(0.82rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
       margin-top: 0.75rem;
     }
 
@@ -1176,8 +1176,9 @@
       }
 
       .tiers__tab {
-        padding: 0.85rem 1.4rem;
-        font-size: 0.6rem;
+        padding: 0.85rem 0.4rem; /* keeps all three tabs on one row */
+        font-size: max(0.6rem, var(--text-label));
+        letter-spacing: calc(0.18em * var(--label-tracking));
       }
 
       .tiers__tier-name {
@@ -1205,10 +1206,15 @@
         height: 10px;
       }
 
+      /* Numbers only: the full "Sessions 1-2" is right below in the panel */
+      .journey__marker-word {
+        display: none;
+      }
+
       .journey__marker-label {
-        font-size: 0.4rem;
+        font-size: max(0.4rem, var(--text-label));
         margin-top: 10px;
-        letter-spacing: 0.1em;
+        letter-spacing: calc(0.1em * var(--label-tracking));
       }
 
       .journey__panel-title {
@@ -1231,7 +1237,7 @@
       }
 
       .lhr-hero__text {
-        font-size: 0.92rem;
+        font-size: max(0.92rem, var(--text-body));
         margin-bottom: 2rem;
       }
 
@@ -1276,8 +1282,8 @@
       }
 
       .journey__marker-label {
-        font-size: 0.36rem;
-        letter-spacing: 0.08em;
+        font-size: max(0.36rem, var(--text-label));
+        letter-spacing: calc(0.08em * var(--label-tracking));
       }
 
       .journey__panel-title {
@@ -1285,7 +1291,7 @@
       }
 
       .journey__nav-btn {
-        font-size: 0.55rem;
+        font-size: max(0.55rem, var(--text-label));
         gap: 0.35rem;
       }
     }
@@ -1302,8 +1308,8 @@
 
     .lhr-hero__consult-link {
       margin-top: 1.1rem;
-      font-size: 0.85rem;
-      color: rgba(245, 240, 232, 0.6);
+      font-size: max(0.85rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.6, var(--text-alpha)));
     }
 
     .lhr-hero__consult-link a {
@@ -1329,8 +1335,8 @@
     .cta__content .cta__consult-link {
       margin-top: 1.3rem;
       margin-bottom: 0;
-      font-size: 0.85rem;
-      color: rgba(245, 240, 232, 0.6);
+      font-size: max(0.85rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.6, var(--text-alpha)));
     }
 
     .cta__content .cta__consult-link a {
@@ -1370,8 +1376,8 @@
 
     .consult-callout__body {
       font-size: 1rem;
-      line-height: 1.85;
-      color: rgba(44, 44, 44, 0.72);
+      line-height: min(1.85, var(--text-leading));
+      color: rgba(44, 44, 44, max(0.72, var(--text-alpha)));
       margin-bottom: 2.25rem;
     }
 
@@ -1398,9 +1404,9 @@
     }
 
     .pkg-teaser__header p {
-      font-size: 0.95rem;
-      color: rgba(44, 44, 44, 0.7);
-      line-height: 1.8;
+      font-size: max(0.95rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.7, var(--text-alpha)));
+      line-height: min(1.8, var(--text-leading));
     }
 
     .pkg-teaser__grid {
@@ -1444,8 +1450,8 @@
 
     .pkg-teaser__card-eyebrow {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 0.85rem;
@@ -1470,9 +1476,9 @@
     }
 
     .pkg-teaser__card-desc {
-      font-size: 0.92rem;
-      color: rgba(44, 44, 44, 0.7);
-      line-height: 1.75;
+      font-size: max(0.92rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.7, var(--text-alpha)));
+      line-height: min(1.75, var(--text-leading));
     }
 
     .pkg-teaser__ctas {
@@ -1517,8 +1523,8 @@
     }
 
     .packages__size-btn-size {
-      font-size: 0.55rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.55rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       opacity: 0.75;
     }
 
@@ -1593,9 +1599,9 @@
     }
 
     .steps-section__item-desc {
-      font-size: 0.93rem;
-      line-height: 1.75;
-      color: rgba(44, 44, 44, 0.72);
+      font-size: max(0.93rem, var(--text-body));
+      line-height: min(1.75, var(--text-leading));
+      color: rgba(44, 44, 44, max(0.72, var(--text-alpha)));
     }
 
 /* ============================================================
@@ -1661,8 +1667,8 @@
     .lhr-trust__card cite {
       font-family: var(--font-label);
       font-style: normal;
-      font-size: 0.6rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
     }
@@ -1698,8 +1704,8 @@
 
     .contact-help__body {
       font-size: 1rem;
-      line-height: 1.85;
-      color: rgba(44, 44, 44, 0.72);
+      line-height: min(1.85, var(--text-leading));
+      color: rgba(44, 44, 44, max(0.72, var(--text-alpha)));
       margin-bottom: 2.25rem;
     }
 
@@ -2341,23 +2347,23 @@
         <div class="journey__markers">
           <button class="journey__marker active" data-step="0" aria-label="Sessions 1-2">
             <span class="journey__marker-dot"></span>
-            <span class="journey__marker-label">Sessions 1-2</span>
+            <span class="journey__marker-label"><span class="journey__marker-word">Sessions </span>1-2</span>
           </button>
           <button class="journey__marker" data-step="1" aria-label="Sessions 3-4">
             <span class="journey__marker-dot"></span>
-            <span class="journey__marker-label">Sessions 3-4</span>
+            <span class="journey__marker-label"><span class="journey__marker-word">Sessions </span>3-4</span>
           </button>
           <button class="journey__marker" data-step="2" aria-label="Sessions 5-6">
             <span class="journey__marker-dot"></span>
-            <span class="journey__marker-label">Sessions 5-6</span>
+            <span class="journey__marker-label"><span class="journey__marker-word">Sessions </span>5-6</span>
           </button>
           <button class="journey__marker" data-step="3" aria-label="Sessions 7-9">
             <span class="journey__marker-dot"></span>
-            <span class="journey__marker-label">Sessions 7-9</span>
+            <span class="journey__marker-label"><span class="journey__marker-word">Sessions </span>7-9</span>
           </button>
           <button class="journey__marker" data-step="4" aria-label="Sessions 10-12">
             <span class="journey__marker-dot"></span>
-            <span class="journey__marker-label">Sessions 10-12</span>
+            <span class="journey__marker-label"><span class="journey__marker-word">Sessions </span>10-12</span>
           </button>
         </div>
       </div>

@@ -125,11 +125,11 @@
     }
 
     .mn-hero__text {
-      font-size: 0.97rem;
-      color: rgba(245, 240, 232, 0.72);
+      font-size: max(0.97rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
       max-width: 440px;
       margin-bottom: 2.5rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .mn-hero .eyebrow {
@@ -164,8 +164,8 @@
     }
 
     .concerns__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .concerns__grid {
@@ -239,8 +239,8 @@
     }
 
     .concerns__desc {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.68);
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
       line-height: 1.7;
     }
 
@@ -268,8 +268,8 @@
     }
 
     .tiers__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .tiers__tabs {
@@ -283,11 +283,11 @@
 
     .tiers__tab {
       font-family: var(--font-label);
-      font-size: 0.65rem;
-      font-weight: 300;
-      letter-spacing: 0.3em;
+      font-size: max(0.65rem, var(--text-label));
+      font-weight: var(--text-weight);
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.5);
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
       padding: 1rem 2.5rem;
       cursor: pointer;
       background: none;
@@ -352,18 +352,18 @@
 
     .tiers__tier-tagline {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 1.5rem;
     }
 
     .tiers__tier-desc {
-      font-size: 0.95rem;
-      color: rgba(44, 44, 44, 0.72);
+      font-size: max(0.95rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.72, var(--text-alpha)));
       margin-bottom: 2rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .tiers__tier-features {
@@ -372,8 +372,8 @@
 
     .tiers__tier-features li {
       font-family: var(--font-label);
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
+      font-size: max(0.62rem, var(--text-label));
+      letter-spacing: calc(0.22em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       padding: 0.7rem 0;
@@ -408,10 +408,10 @@
 
     .tiers__price-duration {
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.5);
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
     }
 
     .tiers__panel-image {
@@ -445,19 +445,19 @@
 
     .tiers__image-placeholder span {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(245, 240, 232, 0.3);
+      color: rgba(245, 240, 232, max(0.3, var(--text-alpha)));
     }
 
     .tiers__note {
       text-align: center;
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
       margin-top: 2.5rem;
     }
 
@@ -484,8 +484,8 @@
     }
 
     .journey-section__header p {
-      color: rgba(44, 44, 44, 0.6);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.6, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .journey {
@@ -555,10 +555,10 @@
 
     .journey__marker-label {
       font-family: var(--font-label);
-      font-size: 0.52rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.52rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
       margin-top: 12px;
       white-space: nowrap;
       transition: color 0.3s;
@@ -588,8 +588,8 @@
 
     .journey__panel-label {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.3em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 0.5rem;
@@ -606,8 +606,8 @@
 
     .journey__panel-subtitle {
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       margin-bottom: 0.75rem;
@@ -615,9 +615,9 @@
     }
 
     .journey__panel-text {
-      font-size: 0.93rem;
-      color: rgba(44, 44, 44, 0.7);
-      line-height: 1.85;
+      font-size: max(0.93rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.7, var(--text-alpha)));
+      line-height: min(1.85, var(--text-leading));
     }
 
     .journey__panel-dos {
@@ -626,8 +626,8 @@
 
     .journey__panel-dos li {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       padding: 0.5rem 0;
@@ -662,8 +662,8 @@
       border: none;
       cursor: pointer;
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-gold);
       transition: color 0.3s;
@@ -689,10 +689,10 @@
 
     .journey__step-count {
       font-family: var(--font-label);
-      font-size: 0.55rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.55rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.4);
+      color: rgba(44, 44, 44, max(0.4, var(--text-alpha)));
     }
 
     
@@ -705,8 +705,8 @@
 
     .aftercare-list li {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.22em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-walnut);
       padding: 0.55rem 0;
@@ -836,7 +836,7 @@
 
       .tiers__tab {
         padding: 0.85rem 1.4rem;
-        font-size: 0.6rem;
+        font-size: max(0.6rem, var(--text-label));
       }
 
       .tiers__tier-name {
@@ -866,9 +866,9 @@
       }
 
       .journey__marker-label {
-        font-size: 0.45rem;
+        font-size: max(0.45rem, var(--text-label));
         margin-top: 10px;
-        letter-spacing: 0.15em;
+        letter-spacing: calc(0.15em * var(--label-tracking));
       }
 
       .journey__panel-title {
@@ -891,7 +891,7 @@
       }
 
       .mn-hero__text {
-        font-size: 0.92rem;
+        font-size: max(0.92rem, var(--text-body));
         margin-bottom: 2rem;
       }
 
@@ -929,8 +929,8 @@
       }
 
       .journey__marker-label {
-        font-size: 0.4rem;
-        letter-spacing: 0.1em;
+        font-size: max(0.4rem, var(--text-label));
+        letter-spacing: calc(0.1em * var(--label-tracking));
       }
 
       .journey__panel-title {
@@ -938,7 +938,7 @@
       }
 
       .journey__nav-btn {
-        font-size: 0.55rem;
+        font-size: max(0.55rem, var(--text-label));
         gap: 0.35rem;
       }
     }

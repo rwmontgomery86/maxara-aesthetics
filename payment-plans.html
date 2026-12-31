@@ -122,11 +122,11 @@
     }
 
     .pp-hero__text {
-      font-size: 0.97rem;
-      color: rgba(245, 240, 232, 0.72);
+      font-size: max(0.97rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
       max-width: 440px;
       margin-bottom: 2.5rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .pp-hero .eyebrow {
@@ -161,10 +161,10 @@
     }
 
     .cherry-section__header p {
-      font-size: 0.95rem;
-      color: rgba(44, 44, 44, 0.68);
+      font-size: max(0.95rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
       margin-top: 1rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .cherry-widget-wrap {
@@ -270,9 +270,9 @@
     }
 
     .benefits__card-text {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.65);
-      line-height: 1.75;
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      line-height: min(1.75, var(--text-leading));
     }
 
 /* ============================================================

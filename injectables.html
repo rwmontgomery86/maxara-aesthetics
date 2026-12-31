@@ -125,11 +125,11 @@
     }
 
     .inj-hero__text {
-      font-size: 0.97rem;
-      color: rgba(245, 240, 232, 0.72);
+      font-size: max(0.97rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
       max-width: 440px;
       margin-bottom: 2.5rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     /* Consultation and treatment paths share the existing Mangomint overlay. */
@@ -157,7 +157,7 @@
     }
 
     .consult-link:hover { background: var(--color-gold); }
-    .consult-note { font-size: 0.86rem; line-height: 1.5; color: var(--color-oyster); }
+    .consult-note { font-size: max(0.86rem, var(--text-body)); line-height: 1.5; color: var(--color-oyster); }
     .consult-treatment {
       display: inline-flex;
       min-height: 44px;
@@ -235,8 +235,8 @@
     }
 
     .tx__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .tx__grid {
@@ -316,18 +316,18 @@
     }
 
     .tx__card-desc {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.68);
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
       line-height: 1.7;
     }
 
     .tx__note {
       text-align: center;
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
       margin-top: 2.5rem;
     }
 
@@ -357,8 +357,8 @@
 
     .results__header p:last-child {
       text-wrap: balance;
-      color: rgba(245, 240, 232, 0.75);
-      font-size: 0.95rem;
+      color: rgba(245, 240, 232, max(0.75, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .results__grid {
@@ -418,9 +418,9 @@
       background: var(--color-mist);
       color: var(--color-charcoal);
       font-family: var(--font-label);
-      font-size: 0.65rem;
+      font-size: max(0.65rem, var(--text-label));
       font-weight: 400;
-      letter-spacing: 0.15em;
+      letter-spacing: calc(0.15em * var(--label-tracking));
       line-height: 1.2;
       text-transform: uppercase;
     }
@@ -494,8 +494,8 @@
     .results__desc {
       max-width: 34ch;
       margin: 0.4rem auto 0;
-      font-size: 0.9rem;
-      color: rgba(245, 240, 232, 0.75);
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.75, var(--text-alpha)));
       line-height: 1.7;
     }
 
@@ -534,8 +534,8 @@
     }
 
     .pricing__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .pricing__grid {
@@ -571,8 +571,8 @@
 
     .pricing__card-tagline {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 1.75rem;
@@ -589,32 +589,33 @@
     .pricing__amount span {
       font-size: 1rem;
       font-style: italic;
-      color: rgba(44, 44, 44, 0.55);
+      font-weight: var(--text-weight);
+      color: rgba(44, 44, 44, max(0.55, var(--text-alpha)));
     }
 
     .pricing__from {
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.25em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.25em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.5);
+      color: rgba(44, 44, 44, max(0.5, var(--text-alpha)));
       margin-bottom: 0.6rem;
     }
 
     .pricing__card-desc {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.68);
-      line-height: 1.75;
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
+      line-height: min(1.75, var(--text-leading));
       margin: 1.5rem 0 2rem;
     }
 
     .pricing__note {
       text-align: center;
       font-family: var(--font-label);
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
+      font-size: max(0.58rem, var(--text-label));
+      letter-spacing: calc(0.2em * var(--label-tracking));
       text-transform: uppercase;
-      color: rgba(44, 44, 44, 0.45);
+      color: rgba(44, 44, 44, max(0.45, var(--text-alpha)));
       margin-top: 2.5rem;
     }
 
@@ -647,9 +648,9 @@
     }
 
     .safety__text {
-      font-size: 0.95rem;
-      color: rgba(245, 240, 232, 0.75);
-      line-height: 1.9;
+      font-size: max(0.95rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.75, var(--text-alpha)));
+      line-height: min(1.9, var(--text-leading));
       max-width: 680px;
       margin: 0 auto 2.5rem;
     }
@@ -665,16 +666,16 @@
 
     .safety__col-title {
       font-family: var(--font-label);
-      font-size: 0.62rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.62rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-gold);
       margin-bottom: 1rem;
     }
 
     .safety__list li {
-      font-size: 0.88rem;
-      color: rgba(245, 240, 232, 0.72);
+      font-size: max(0.88rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
       line-height: 1.7;
       padding: 0.45rem 0;
       display: flex;
@@ -715,8 +716,8 @@
     }
 
     .timeline__header p {
-      color: rgba(44, 44, 44, 0.65);
-      font-size: 0.95rem;
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      font-size: max(0.95rem, var(--text-body));
     }
 
     .timeline__steps {
@@ -759,6 +760,7 @@
       justify-content: center;
       font-family: var(--font-display);
       font-size: 1.2rem;
+      font-weight: 300;
       color: var(--color-walnut);
     }
 
@@ -770,8 +772,8 @@
 
     .timeline__label {
       font-family: var(--font-label);
-      font-size: 0.6rem;
-      letter-spacing: 0.28em;
+      font-size: max(0.6rem, var(--text-label));
+      letter-spacing: calc(0.28em * var(--label-tracking));
       text-transform: uppercase;
       color: var(--color-terracotta);
       margin-bottom: 0.5rem;
@@ -786,8 +788,8 @@
     }
 
     .timeline__desc {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.68);
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
       line-height: 1.7;
     }
 
@@ -936,7 +938,7 @@
       }
 
       .inj-hero__text {
-        font-size: 0.92rem;
+        font-size: max(0.92rem, var(--text-body));
         margin-bottom: 2rem;
       }
 

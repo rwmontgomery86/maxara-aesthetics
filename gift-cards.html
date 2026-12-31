@@ -122,11 +122,11 @@
     }
 
     .gc-hero__text {
-      font-size: 0.97rem;
-      color: rgba(245, 240, 232, 0.72);
+      font-size: max(0.97rem, var(--text-body));
+      color: rgba(245, 240, 232, max(0.72, var(--text-alpha)));
       max-width: 440px;
       margin-bottom: 2.5rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .gc-hero .eyebrow {
@@ -157,10 +157,10 @@
     }
 
     .gc-options__header p {
-      font-size: 0.95rem;
-      color: rgba(44, 44, 44, 0.68);
+      font-size: max(0.95rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.68, var(--text-alpha)));
       margin-top: 1rem;
-      line-height: 1.85;
+      line-height: min(1.85, var(--text-leading));
     }
 
     .gc-options__grid {
@@ -236,9 +236,9 @@
     }
 
     .gc-card__text {
-      font-size: 0.92rem;
-      color: rgba(44, 44, 44, 0.65);
-      line-height: 1.8;
+      font-size: max(0.92rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      line-height: min(1.8, var(--text-leading));
       margin-bottom: 1.5rem;
     }
 
@@ -249,8 +249,8 @@
     }
 
     .gc-card__features li {
-      font-size: 0.88rem;
-      color: rgba(44, 44, 44, 0.7);
+      font-size: max(0.88rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.7, var(--text-alpha)));
       padding: 0.5rem 0;
       padding-left: 1.5rem;
       position: relative;
@@ -385,9 +385,9 @@
     }
 
     .gc-step__text {
-      font-size: 0.88rem;
-      color: rgba(44, 44, 44, 0.6);
-      line-height: 1.75;
+      font-size: max(0.88rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.6, var(--text-alpha)));
+      line-height: min(1.75, var(--text-leading));
       max-width: 220px;
       margin: 0 auto;
     }
@@ -452,9 +452,9 @@
     }
 
     .gc-occasion__text {
-      font-size: 0.9rem;
-      color: rgba(44, 44, 44, 0.65);
-      line-height: 1.75;
+      font-size: max(0.9rem, var(--text-body));
+      color: rgba(44, 44, 44, max(0.65, var(--text-alpha)));
+      line-height: min(1.75, var(--text-leading));
     }
 
 
