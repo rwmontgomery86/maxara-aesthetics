@@ -44,10 +44,11 @@ Contains CSS custom properties, reset, base typography, and styles for component
 - **Footer** — 3-column layout with contact, navigation, social links
 - **Page loader** — full-screen overlay with pulsing logo
 - **Scroll progress bar** — terracotta bar at top of viewport
+- **Contact bar** (`.contact-bar`) — Call / Text / Book Now, fixed to the bottom of phones only (768px and under, touch screens). On every page except `booking-confirmation.html`; the third button is "Packages" on `laser-hair-removal.html`. The phone number with Call and Text links is also in the mobile menu
 - **Buttons, reveal animations, eyebrow labels**
 
 ### Duplicated HTML
-The nav, footer, loader, and scroll bar HTML markup is copy-pasted into every HTML file. **When editing any of these, update all 16 files.**
+The nav, footer, loader, and scroll bar HTML markup is copy-pasted into every HTML file. **When editing any of these, update all 16 files.** The contact bar is copy-pasted into 15 (not `booking-confirmation.html`).
 
 ## Design System
 

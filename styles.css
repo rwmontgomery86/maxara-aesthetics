@@ -197,11 +197,14 @@ ul { list-style: none; }
   justify-content: center;
   gap: 2.5rem;
   transform: translateX(100%);
-  transition: transform 0.5s var(--ease-expo);
+  visibility: hidden; /* keeps the closed menu out of keyboard tabbing */
+  transition: transform 0.5s var(--ease-expo), visibility 0s 0.5s;
 }
 
 .mobile-menu.open {
   transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.5s var(--ease-expo), visibility 0s;
 }
 
 .mobile-menu a {
@@ -230,6 +233,110 @@ ul { list-style: none; }
 
 .mobile-menu a:hover {
   color: var(--color-terracotta);
+}
+
+.mobile-menu__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid rgba(184, 154, 90, 0.4);
+}
+
+.mobile-menu.open .mobile-menu__contact a { transition-delay: 0.45s; }
+
+.mobile-menu .mobile-menu__phone {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-variant-numeric: lining-nums;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.mobile-menu__actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.mobile-menu__actions a { padding: 0.5rem 1.25rem; }
+
+/* On a computer the number is there to read, not to launch a calling or messaging app */
+@media (hover: hover) and (pointer: fine) {
+  .mobile-menu__phone { pointer-events: none; }
+  .mobile-menu__actions { display: none; }
+}
+
+@media (max-height: 700px) {
+  .mobile-menu { gap: 1.25rem; }
+  .mobile-menu__contact { padding-top: 1rem; }
+}
+
+/* Phone turned sideways: links wrap into rows so everything fits below the nav */
+@media (max-height: 480px) {
+  .mobile-menu {
+    flex-flow: row wrap;
+    align-content: center;
+    gap: 1rem 2.5rem;
+    padding: 6rem 8% 1rem;
+    overflow-y: auto;
+  }
+  .mobile-menu__contact { flex-basis: 100%; }
+}
+
+/* ============================================================
+   CONTACT BAR — Call / Text / Book, fixed to the bottom on phones.
+   Touch screens only, so a narrow desktop window never shows it.
+============================================================ */
+.contact-bar { display: none; }
+
+@media (max-width: 768px) and (pointer: coarse) {
+  .contact-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(44, 44, 44, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(184, 154, 90, 0.25);
+  }
+
+  .contact-bar a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    font-family: var(--font-label);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-cream-pure);
+  }
+
+  .contact-bar svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+  }
+
+  .contact-bar .contact-bar__book { background: var(--color-terracotta); }
+  .contact-bar a:active { opacity: 0.75; }
+
+  /* Room for the bar, so it never covers the end of the footer */
+  .contact-bar ~ .footer {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* ============================================================
